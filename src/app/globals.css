@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-skin="observatory"], [data-skin="observatory"] *, [data-skin="playful"], [data-skin="playful"] *));
+
+:root,
+:root[data-skin="gallery"] {
+  --eo-bg: #fbfbfa;
+  --eo-bg-subtle: #f3f5f8;
+  --eo-surface: #ffffff;
+  --eo-surface-elevated: #f8fafc;
+  --eo-text: #0f172a;
+  --eo-text-secondary: #334155;
+  --eo-text-muted: #64748b;
+  --eo-border: #e2e8f0;
+  --eo-border-strong: #cbd5e1;
+  --eo-accent: #0284c7;
+  --eo-accent-soft: rgba(14, 165, 233, 0.1);
+  --eo-accent-text: #0369a1;
+  --eo-quote-bg: #f8fafc;
+  --eo-ai-bg: #f0f9ff;
+  --eo-font-display: var(--font-serif-display), Georgia, serif;
+  --eo-radius: 1.25rem;
+}
+
+:root[data-skin="journal"] {
+  --eo-bg: #f6f1e7;
+  --eo-bg-subtle: #ede5d6;
+  --eo-surface: #fcfaf4;
+  --eo-surface-elevated: #f4ede0;
+  --eo-text: #27201a;
+  --eo-text-secondary: #4a3f35;
+  --eo-text-muted: #786a5c;
+  --eo-border: #ddd2c0;
+  --eo-border-strong: #c7b89e;
+  --eo-accent: #9a3412;
+  --eo-accent-soft: rgba(154, 52, 18, 0.09);
+  --eo-accent-text: #9a3412;
+  --eo-quote-bg: #f5efe2;
+  --eo-ai-bg: #eef2f6;
+  --eo-font-display: var(--font-journal-serif), "Shippori Mincho", Georgia, serif;
+  --eo-radius: 0.75rem;
+}
+
+:root[data-skin="observatory"] {
+  --eo-bg: #070b14;
+  --eo-bg-subtle: #0d1424;
+  --eo-surface: #0f172a;
+  --eo-surface-elevated: #162038;
+  --eo-text: #f1f5f9;
+  --eo-text-secondary: #cbd5e1;
+  --eo-text-muted: #94a3b8;
+  --eo-border: #1e293b;
+  --eo-border-strong: #334155;
+  --eo-accent: #38bdf8;
+  --eo-accent-soft: rgba(56, 189, 248, 0.14);
+  --eo-accent-text: #7dd3fc;
+  --eo-quote-bg: #111c33;
+  --eo-ai-bg: rgba(139, 92, 246, 0.1);
+  --eo-font-display: var(--font-serif-display), Georgia, serif;
+  --eo-radius: 1.25rem;
+}
+
+:root[data-skin="playful"] {
+  --eo-bg: #11162b;
+  --eo-bg-subtle: #192140;
+  --eo-surface: #171e38;
+  --eo-surface-elevated: #202a4d;
+  --eo-text: #fefce8;
+  --eo-text-secondary: #e2e8f0;
+  --eo-text-muted: #a5b4fc;
+  --eo-border: #3b4b80;
+  --eo-border-strong: #facc15;
+  --eo-accent: #facc15;
+  --eo-accent-soft: rgba(250, 204, 21, 0.14);
+  --eo-accent-text: #fde047;
+  --eo-quote-bg: #0e1326;
+  --eo-ai-bg: rgba(52, 211, 153, 0.12);
+  --eo-font-display: var(--font-pixel), "DotGothic16", monospace;
+  --eo-radius: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans-jp), var(--font-sans-en), -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--eo-bg);
+    color: var(--eo-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  [data-skin="journal"] body {
+    font-family: var(--font-journal-serif), var(--font-sans-jp), Georgia, serif;
+  }
+}
+
+.font-display-skin {
+  font-family: var(--eo-font-display);
+}
+
+.font-display-serif {
+  font-family: var(--font-serif-display), Georgia, serif;
+}
+
+.font-journal-serif {
+  font-family: var(--font-journal-serif), "Shippori Mincho", Georgia, serif;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), "DotGothic16", monospace;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Skin-adaptive subtle backgrounds */
+.eo-pattern-bg {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(15, 23, 42, 0.065) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+[data-skin="journal"] .eo-pattern-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(120, 106, 92, 0.12) 31px,
+    rgba(120, 106, 92, 0.12) 32px
+  );
+  background-size: 100% 32px;
+}
+
+[data-skin="observatory"] .eo-pattern-bg {
+  background-image: radial-gradient(
+      circle at 20% 25%,
+      rgba(56, 189, 248, 0.12) 0,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(167, 139, 250, 0.12) 0,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(226, 232, 240, 0.11) 1px,
+      transparent 0
+    );
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+[data-skin="playful"] .eo-pattern-bg {
+  background-image: linear-gradient(
+      to right,
+      rgba(165, 180, 252, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(165, 180, 252, 0.07) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+
+.eo-card {
+  background-color: var(--eo-surface);
+  border-color: var(--eo-border);
+  border-radius: var(--eo-radius);
+}
+
+[data-skin="playful"] .eo-card {
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.16), 4px 4px 0 rgba(7, 10, 25, 0.65);
+}
+
+[data-skin="journal"] .eo-card {
+  box-shadow: 0 2px 10px rgba(74, 63, 53, 0.05);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
