@@ -55,3 +55,7 @@ npm run audit:privacy
 npm run lint
 npm run build
 ```
+
+## 継続運用・更新ルール
+
+記録の追加や修正をAIに依頼する場合は、[AGENTS.md の Emotional Observation 更新ルール](AGENTS.md#emotional-observation--記録の追加修正ルール2026-12-03) を参照してください。非公開の記録保存と公開サイトへの追加は別の操作です。公開の承認・匿名化・既存データとの重複確認・検証を経て反映します。MD取込スタジオの生成コードは仮値を含むため、そのまま公開データへ追加しないでください。
